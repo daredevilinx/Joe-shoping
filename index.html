@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOE SHOPPING — Toko Segala Kebutuhan &amp; Alat Kesehatan Terpercaya</title>
+  <!-- Gunakan file gambar logo.png di folder yang sama dengan file HTML ini -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#faf8f4] text-slate-800 font-sans scroll-smooth">
+
+  <!-- Banner Logo (Tampil Penuh 100% Tanpa Terpotong di Semua Ukuran Layar) -->
+  <header class="bg-[#faf6ee] border-b border-amber-100 w-full">
+    <a href="#beranda" class="block w-full max-w-6xl mx-auto px-2 sm:px-4 py-2">
+      <img
+        src="10115.png"
+        alt="Logo JOE SHOPPING"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+        class="w-full h-auto block rounded-xl object-contain"
+      />
+      <div id="logo-fallback" class="hidden text-center py-8 px-4">
+        <p class="text-3xl sm:text-5xl font-extrabold text-[#0b2351] tracking-wide">JOE <span class="text-amber-500">SHOPPING</span></p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Toko Segala Kebutuhan &amp; Alat Kesehatan Terpercaya</p>
+      </div>
+    </a>
+  </header>
+
+  <!-- Navigasi Sticky (Hanya bar menu ringkas yang menempel di atas) -->
+  <nav class="sticky top-0 z-40 bg-[#0b2351] shadow-md border-b border-blue-900/60">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#beranda" class="text-amber-400 font-extrabold tracking-wide text-base sm:text-lg flex items-center gap-2">
+        <i class="fa-solid fa-store"></i>
+        <span>JOE SHOPPING</span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-white">
+        <a href="#beranda" class="hover:text-amber-400 px-2 py-1 rounded-md transition">Beranda</a>
+        <a href="#produk" class="hover:text-amber-400 px-2 py-1 rounded-md transition">Katalog Produk</a>
+        <a href="#tentang" class="hover:text-amber-400 px-2 py-1 rounded-md transition">Tentang Kami</a>
+        <a href="#kontak" class="hover:text-amber-400 px-2 py-1 rounded-md transition">Kontak</a>
+      </div>
+
+      <!-- Tombol Keranjang & Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleCart()" aria-label="Buka Keranjang" class="relative bg-white text-[#0b2351] hover:bg-amber-50 active:bg-amber-100 px-3 py-1.5 rounded-full font-semibold shadow transition flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-cart-shopping text-amber-500"></i>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-count" class="bg-amber-500 text-white text-xs font-extrabold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden bg-white/10 text-white hover:bg-white/20 p-2 rounded-lg transition">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-medium text-slate-700 text-center shadow-lg">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-amber-50 hover:text-[#0b2351] transition">Beranda</a>
+      <a href="#produk" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-amber-50 hover:text-[#0b2351] transition">Katalog Produk</a>
+      <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-amber-50 hover:text-[#0b2351] transition">Tentang Kami</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-amber-50 hover:text-[#0b2351] transition">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="bg-gradient-to-br from-[#0b2351] via-[#133b7c] to-[#1d5ca8] text-white py-12 sm:py-16 px-4">
+    <div class="max-w-6xl mx-auto text-center md:text-left grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
+          Lengkap, Original &amp; Terpercaya
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">
+          Solusi Segala Kebutuhan Harian, Rumah Tangga &amp; Kesehatan
+        </h1>
+        <p class="text-blue-100 mb-6 text-base md:text-lg">
+          Belanja mudah mulai dari perlengkapan rumah tangga, elektronik, perawatan diri, hingga alat kesehatan berkualitas dengan harga bersahabat di <strong class="text-amber-300">JOE SHOPPING</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+          <a href="#produk" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition">
+            Lihat Produk
+          </a>
+          <a href="#kontak" class="border border-white/70 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition">
+            Hubungi Kami
+          </a>
+        </div>
+      </div>
+
+      <!-- Kartu Logo Proporsional Penuh Tanpa Terpotong -->
+      <div class="hidden md:flex justify-center">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 text-center shadow-2xl w-full max-w-lg">
+          <div class="bg-[#faf6ee] rounded-xl shadow-lg mb-4 p-2">
+            <img src="10115.png" alt="Logo JOE SHOPPING" onerror="this.style.display='none';" class="w-full h-auto block rounded-lg" />
+          </div>
+          <p class="text-lg font-semibold text-white">Melayani Pengiriman Seluruh Indonesia</p>
+          <p class="text-sm text-blue-100 mt-1">Tanya stok &amp; konsultasi gratis via WhatsApp</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Produk -->
+  <section id="produk" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#0b2351]">Katalog Produk</h2>
+        <p class="text-slate-500 text-sm mt-1">Klik produk untuk melihat detail, atau langsung tambahkan ke keranjang.</p>
+      </div>
+      <!-- Kolom Pencarian -->
+      <div class="relative w-full md:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="text" id="search-input" oninput="handleSearch()" placeholder="Cari produk kebutuhan Anda..." class="w-full pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-200 text-sm transition" />
+      </div>
+    </div>
+
+    <!-- Filter Kategori -->
+    <div class="flex flex-wrap gap-2 mb-8" id="category-filters">
+      <button type="button" onclick="filterProducts('Semua', this)" class="cat-btn bg-[#0b2351] text-white border border-[#0b2351] px-4 py-2 rounded-full text-sm font-semibold transition shadow-sm">Semua</button>
+      <button type="button" onclick="filterProducts('Kebutuhan Rumah', this)" class="cat-btn bg-white text-slate-600 hover:bg-amber-50 hover:text-[#0b2351] border border-slate-200 px-4 py-2 rounded-full text-sm font-medium transition">Kebutuhan Rumah</button>
+      <button type="button" onclick="filterProducts('Elektronik', this)" class="cat-btn bg-white text-slate-600 hover:bg-amber-50 hover:text-[#0b2351] border border-slate-200 px-4 py-2 rounded-full text-sm font-medium transition">Elektronik</button>
+      <button type="button" onclick="filterProducts('Perawatan Diri', this)" class="cat-btn bg-white text-slate-600 hover:bg-amber-50 hover:text-[#0b2351] border border-slate-200 px-4 py-2 rounded-full text-sm font-medium transition">Perawatan Diri</button>
+      <button type="button" onclick="filterProducts('Alat Kesehatan', this)" class="cat-btn bg-white text-slate-600 hover:bg-amber-50 hover:text-[#0b2351] border border-slate-200 px-4 py-2 rounded-full text-sm font-medium transition">Alat Kesehatan</button>
+    </div>
+
+    <!-- Grid Produk -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Diisi otomatis oleh JavaScript -->
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section id="tentang" class="bg-white py-14 px-4 border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#0b2351]">Mengapa Memilih JOE SHOPPING?</h2>
+        <p class="text-slate-500 mt-2 text-sm md:text-base">
+          Kami berkomitmen menyediakan berbagai produk pilihan yang berkualitas, original, dan mudah dijangkau untuk memenuhi segala kebutuhan pribadi, keluarga, maupun usaha Anda.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#faf6ee] p-6 rounded-xl border border-amber-100 text-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="font-bold text-lg text-[#0b2351] mb-2">100% Original &amp; Berkualitas</h3>
+          <p class="text-slate-600 text-sm">Setiap produk dipilih dengan standar kualitas tinggi dan terjamin keasliannya.</p>
+        </div>
+        <div class="bg-[#faf6ee] p-6 rounded-xl border border-amber-100 text-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <h3 class="font-bold text-lg text-[#0b2351] mb-2">Pengiriman Cepat &amp; Aman</h3>
+          <p class="text-slate-600 text-sm">Dikemas rapi menggunakan bubble wrap tebal untuk pengiriman ke seluruh Indonesia.</p>
+        </div>
+        <div class="bg-[#faf6ee] p-6 rounded-xl border border-amber-100 text-center hover:shadow-md transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 class="font-bold text-lg text-[#0b2351] mb-2">Pelayanan Ramah &amp; Cepat</h3>
+          <p class="text-slate-600 text-sm">Butuh rekomendasi barang atau cek stok? Tim kami siap membantu Anda via WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="bg-gradient-to-br from-[#0b2351] to-[#174691] text-white rounded-2xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">Butuh Bantuan atau Pemesanan Grosir?</h2>
+        <p class="text-blue-100 text-sm md:text-base max-w-xl">
+          Hubungi kami langsung melalui WhatsApp untuk cek stok, request barang kebutuhan lainnya, atau penawaran harga khusus pembelian jumlah banyak.
+        </p>
+      </div>
+      <a id="wa-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-3.5 rounded-full shadow-lg flex items-center gap-2 transition shrink-0">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Chat WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b2351] text-blue-200 py-8 px-4 text-center text-sm border-t border-blue-900/50">
+    <div class="max-w-6xl mx-auto">
+      <p class="font-bold text-amber-400 tracking-wide mb-1">JOE SHOPPING</p>
+      <p class="text-blue-100/80 mb-3">Toko Segala Kebutuhan &amp; Alat Kesehatan Terpercaya</p>
+      <p class="text-xs text-blue-300/70">&copy; 2026 JOE SHOPPING. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Produk -->
+  <div id="detail-modal" onclick="if (event.target === this) closeDetail()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div id="detail-image-box" class="relative h-56 bg-[#faf6ee] flex items-center justify-center border-b border-amber-100">
+        <button type="button" onclick="closeDetail()" aria-label="Tutup Detail" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-slate-600 hover:text-slate-900 shadow flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <span id="detail-category" class="inline-block text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full mb-2"></span>
+        <h3 id="detail-name" class="text-xl font-bold text-[#0b2351] mb-2"></h3>
+        <p id="detail-price" class="text-2xl font-extrabold text-amber-600 mb-3"></p>
+        <p id="detail-desc" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+        <button type="button" id="detail-add-btn" class="w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-semibold py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-cart-plus"></i>
+          <span>Tambah ke Keranjang</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal / Drawer Keranjang -->
+  <div id="cart-modal" onclick="if (event.target === this) toggleCart()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-[#0b2351] text-white">
+        <h3 class="font-bold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-cart-shopping text-amber-400"></i> Keranjang Belanja
+        </h3>
+        <button type="button" onclick="toggleCart()" aria-label="Tutup Keranjang" class="text-blue-200 hover:text-white text-xl transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-4 border-t border-slate-200 bg-[#faf6ee]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-slate-600 font-medium">Total Estimasi</span>
+          <span id="cart-total" class="text-xl font-bold text-[#0b2351]">Rp 0</span>
+        </div>
+        <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Pesan via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#0b2351] text-white text-sm font-medium px-5 py-3 rounded-full shadow-2xl border border-amber-400/40 flex items-center gap-2 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-amber-400"></i>
+    <span id="toast-message">Produk ditambahkan ke keranjang</span>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "6289671666549";
+
+    const products = [
+      { id: 1, name: "Tensimeter Digital Otomatis", category: "Alat Kesehatan", price: 325000, image: "", icon: "fa-heart-pulse", desc: "Akurat dengan manset lengan atas dan layar LCD besar. Cocok untuk pemantauan tekanan darah harian di rumah." },
+      { id: 2, name: "Termometer Infrared Gun", category: "Alat Kesehatan", price: 145000, image: "", icon: "fa-temperature-half", desc: "Pengukuran suhu tanpa sentuh, hasil cepat 1 detik dengan indikator warna layar untuk deteksi demam." },
+      { id: 3, name: "Set Wadah Penyimpanan Makanan", category: "Kebutuhan Rumah", price: 120000, image: "", icon: "fa-box-open", desc: "Isi 5 pcs kedap udara, bahan food grade BPA-free, aman digunakan untuk kulkas dan microwave." },
+      { id: 4, name: "Lampu LED Emergency Recharge", category: "Elektronik", price: 85000, image: "", icon: "fa-lightbulb", desc: "Terang, hemat daya, dan dapat menyala hingga 8 jam saat mati lampu. Dilengkapi kabel charger." },
+      { id: 5, name: "Power Bank 10.000mAh Fast Charge", category: "Elektronik", price: 175000, image: "", icon: "fa-battery-full", desc: "Desain tipis elegan dengan dua port USB dan indikator baterai digital yang akurat." },
+      { id: 6, name: "Paket Sabun & Shampoo Keluarga", category: "Perawatan Diri", price: 95000, image: "", icon: "fa-pump-soap", desc: "Wangi segar tahan lama, lembut di kulit dan aman untuk pemakaian seluruh anggota keluarga." },
+      { id: 7, name: "Botol Minum Tumbler Stainless", category: "Kebutuhan Rumah", price: 110000, image: "", icon: "fa-bottle-water", desc: "Kapasitas 750ml, dinding ganda stainless steel menjaga suhu dingin atau panas hingga 12 jam." },
+      { id: 8, name: "Pulse Oximeter Fingertip", category: "Alat Kesehatan", price: 95000, image: "", icon: "fa-lungs", desc: "Mengukur saturasi oksigen (SpO2) dan detak jantung secara praktis hanya dengan menjepit jari." },
+      { id: 9, name: "Hair Dryer Lipat Portable", category: "Perawatan Diri", price: 135000, image: "", icon: "fa-wind", desc: "Ringkas untuk dibawa bepergian dengan 2 pengaturan suhu dan angin yang tidak merusak rambut." }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("joe_shopping_cart")) || [];
+    let currentCategory = "Semua";
+    let toastTimer = null;
+
+    function saveCart() {
+      localStorage.setItem("joe_shopping_cart", JSON.stringify(cart));
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden", "toast-show");
+      void toast.offsetWidth;
+      toast.classList.add("toast-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2200);
+    }
+
+    function getProductVisual(p, sizeClass = "h-44") {
+      if (p.image) {
+        return `<img src="${p.image}" alt="${p.name}" class="w-full ${sizeClass} object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full ${sizeClass} bg-[#faf6ee] flex items-center justify-center text-amber-500 text-5xl"><i class="fa-solid ${p.icon}"></i></div>`;
+      }
+      return `<div class="w-full ${sizeClass} bg-[#faf6ee] flex items-center justify-center text-amber-500 text-5xl"><i class="fa-solid ${p.icon}"></i></div>`;
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById("product-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-slate-500 py-8">Produk tidak ditemukan.</p>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <button type="button" onclick="openDetail(${p.id})" class="block w-full text-left overflow-hidden hover:opacity-95 transition">
+              ${getProductVisual(p, "h-44")}
+            </button>
+            <div class="p-5 pb-3">
+              <span class="inline-block text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full mb-2">${p.category}</span>
+              <h3 onclick="openDetail(${p.id})" class="font-bold text-lg text-[#0b2351] mb-1 cursor-pointer hover:text-amber-600 transition">${p.name}</h3>
+              <p class="text-slate-500 text-sm line-clamp-2">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-slate-100">
+            <span class="font-extrabold text-[#0b2351] text-lg">${formatRupiah(p.price)}</span>
+            <button type="button" onclick="addToCart(${p.id})" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-plus"></i> Tambah
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openDetail(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("detail-image-box").innerHTML = `
+        ${getProductVisual(p, "h-56")}
+        <button type="button" onclick="closeDetail()" aria-label="Tutup Detail" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-slate-600 hover:text-slate-900 shadow flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>`;
+      document.getElementById("detail-category").textContent = p.category;
+      document.getElementById("detail-name").textContent = p.name;
+      document.getElementById("detail-price").textContent = formatRupiah(p.price);
+      document.getElementById("detail-desc").textContent = p.desc;
+      document.getElementById("detail-add-btn").onclick = () => {
+        addToCart(p.id);
+        closeDetail();
+      };
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    function closeDetail() {
+      document.getElementById("detail-modal").classList.add("hidden");
+    }
+
+    function filterProducts(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.classList.remove("bg-[#0b2351]", "text-white", "border-[#0b2351]", "font-semibold", "shadow-sm");
+        b.classList.add("bg-white", "text-slate-600", "border-slate-200", "font-medium");
+      });
+      btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "font-medium");
+      btn.classList.add("bg-[#0b2351]", "text-white", "border-[#0b2351]", "font-semibold", "shadow-sm");
+      handleSearch();
+    }
+
+    function handleSearch() {
+      const keyword = document.getElementById("search-input").value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "Semua" || p.category === currentCategory;
+        const matchKey = p.name.toLowerCase().includes(keyword) || p.desc.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+      renderProducts(filtered);
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`${prod.name} ditambahkan`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+        showToast("Produk dihapus dari keranjang");
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartUI();
+      showToast("Produk dihapus dari keranjang");
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-400 py-10">Keranjang masih kosong.</p>`;
+        document.getElementById("cart-total").textContent = "Rp 0";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(i => {
+        const subtotal = i.price * i.qty;
+        total += subtotal;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-[#faf6ee] p-3 rounded-xl border border-amber-100">
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm text-[#0b2351] truncate">${i.name}</p>
+              <p class="text-xs text-amber-700 font-bold">${formatRupiah(i.price)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${i.qty}</span>
+              <button type="button" onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold">+</button>
+              <button type="button" onclick="removeItem(${i.id})" aria-label="Hapus item" class="w-7 h-7 ml-1 rounded-lg text-rose-500 hover:bg-rose-50 transition flex items-center justify-center">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total").textContent = formatRupiah(total);
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-modal").classList.toggle("hidden");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Keranjang Anda masih kosong");
+        return;
+      }
+      let message = "Halo JOE SHOPPING, saya ingin memesan:\n\n";
+      let total = 0;
+      cart.forEach((i, idx) => {
+        const subtotal = i.price * i.qty;
+        total += subtotal;
+        message += `${idx + 1}. ${i.name} (${i.qty}x) - ${formatRupiah(subtotal)}\n`;
+      });
+      message += `\nTotal Estimasi: ${formatRupiah(total)}\nMohon info ketersediaan & ongkir. Terima kasih!`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("wa-contact-link").href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo JOE SHOPPING, saya ingin bertanya tentang produk yang tersedia.")}`;
+
+    renderProducts(products);
+    updateCartUI();
+  </script>
+</body>
+</html>
